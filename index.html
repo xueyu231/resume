@@ -397,12 +397,13 @@
       </div>
 
       <div class="block">
-        <div class="block-t">▸ AI 联网核查系统（Coze 工作流代码化）</div>
+        <div class="block-t">▸ Coze 基本核查工作流（AI 现网巡检报告自动化）</div>
         <ul>
-          <li>将原 Coze 平台的 AI 联网核查工作流完整转化为独立可部署的 <b>Python 服务（FastAPI）</b>，保持原有 Coze 工作流架构原理不变（日志解析 → 知识库匹配 → 大模型核查 → 结果排序 → 企业微信推送），脱离 Coze 平台依赖，实现私有化部署。</li>
-          <li>核心模块：压缩包下载解压（ZIP/TAR）、SME 报告文本解析转 JSON、CSV 知识库规则匹配、大模型智能核查（多 LLM 后端）、核查结果按「异常→待定→通过」排序、企业微信 Webhook 自动推送。</li>
+          <li>设计并落地基于 <b>Coze 工作流 + 自定义插件/API 服务</b> 的现网基础核查流程，打通「定时触发核查 → 执行核查脚本 → API 上传压缩包 → Coze 解压格式化 → 循环核查 → 生成 HTML 报告 → 企业微信推送 / MinIO 归档」完整链路。</li>
+          <li>工作流通过自定义插件对核查压缩包进行解压、解析和结构化格式化，随后进入循环体，按模块/字段逐项处理核查数据，并结合 <b>CSV 知识库规则匹配 + LLM 分析判断</b> 输出「通过 / 异常 / 待定」等核查结论。</li>
+          <li>负责报告生成与分发能力建设，将多模块核查结果统一汇总为 HTML 可视化报告，并通过企业微信 Webhook 推送报告链接，同时上传至 MinIO 做留档，减少人工整理、截图和通知成本。</li>
         </ul>
-        <div class="stack"><span>FastAPI</span><span>Python</span><span>Pydantic</span><span>Dify RAG</span><span>大模型 API</span><span>企业微信 API</span></div>
+        <div class="stack"><span>Coze Workflow</span><span>Python</span><span>自定义插件/API 服务</span><span>LLM API</span><span>RAG/CSV 知识库</span><span>MinIO</span><span>企业微信 Webhook</span></div>
       </div>
 
       <div class="block">
