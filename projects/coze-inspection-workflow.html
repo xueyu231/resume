@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coze 基本核查工作流 · 项目简介</title>
+<meta name="description" content="基于 Coze 工作流的现网基础核查自动化项目：核查脚本、压缩包上传、知识库与 LLM 分析、HTML 报告、企业微信推送和 MinIO 归档。" />
+<style>
+  :root{--bg:#0a0e17;--card:#141b2d;--card2:#1a2238;--line:rgba(120,170,255,.16);--line2:rgba(120,170,255,.30);--text:#e8eef7;--dim:#9fb0c8;--mute:#6b7c97;--accent:#38e1ff;--accent2:#7c8bff;--green:#5ff5b8;--warn:#ffb454;--radius:16px;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  *{box-sizing:border-box;margin:0;padding:0} body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.75;background-image:radial-gradient(900px 500px at 10% -10%,rgba(56,225,255,.12),transparent 60%),radial-gradient(800px 520px at 95% 0%,rgba(124,139,255,.11),transparent 60%)}
+  a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 24px}.top{position:sticky;top:0;z-index:10;background:rgba(10,14,23,.76);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}.brand{font-family:var(--mono);font-weight:700}.back{color:var(--dim);font-size:14px}.back:hover{color:var(--accent)}
+  .hero{padding:70px 0 34px}.tag{display:inline-flex;color:var(--accent);border:1px solid var(--line2);background:rgba(56,225,255,.06);padding:6px 14px;border-radius:99px;font-family:var(--mono);font-size:13px;margin-bottom:18px}h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin-bottom:16px;background:linear-gradient(120deg,#fff 15%,var(--accent) 55%,var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.lead{font-size:18px;color:var(--dim);max-width:850px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}.stat{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);padding:18px}.stat b{display:block;color:var(--accent);font-size:20px}.stat span{color:var(--dim);font-size:13px}.sec{margin:34px 0}.sec h2{font-size:24px;margin-bottom:14px}.card{background:rgba(20,27,45,.88);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 18px 50px -25px rgba(0,0,0,.8)}ul{padding-left:20px;color:var(--dim)}li{margin:7px 0}b{color:#fff}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{border:1px solid var(--line);border-radius:12px;padding:13px;background:rgba(255,255,255,.025);color:var(--dim);font-size:14px}.step strong{display:block;color:var(--green);font-family:var(--mono);font-size:12px;margin-bottom:4px}.shots{display:grid;grid-template-columns:1fr;gap:20px}.shot{background:rgba(20,27,45,.88);border:1px solid var(--line);border-radius:var(--radius);padding:14px}.shot h3{font-size:17px;margin:2px 0 10px;color:#fff}.shot img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#fff}.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border:1px solid var(--line2);border-radius:999px;padding:6px 10px;color:var(--dim);font-size:13px;background:rgba(255,255,255,.03)}.resume-line{font-size:16px;color:var(--text);border-left:3px solid var(--accent);padding-left:14px}.foot{padding:30px 0 60px;color:var(--mute);font-size:13px}@media(max-width:760px){.grid,.flow{grid-template-columns:1fr}.hero{padding-top:44px}}
+</style>
+</head>
+<body>
+  <div class="top"><div class="wrap"><div class="brand">李栋 / Project</div><a class="back" href="../index.html">← 返回在线简历</a></div></div>
+  <main class="wrap">
+    <section class="hero">
+      <div class="tag">COZE WORKFLOW · AI OPS</div>
+      <h1>Coze 基本核查工作流</h1>
+      <p class="lead">一个面向现网巡检场景的 AI 基础核查自动化项目：通过定时任务执行核查脚本，上传核查压缩包，由 Coze 工作流完成解压、格式化、知识库匹配、LLM 分析和报告生成，最终将 HTML 核查报告推送到企业微信并归档到 MinIO。</p>
+      <div class="grid">
+        <div class="stat"><b>端到端</b><span>核查执行到报告推送</span></div>
+        <div class="stat"><b>Coze 编排</b><span>工作流 + 循环体处理</span></div>
+        <div class="stat"><b>知识库 + LLM</b><span>规则匹配与智能判断</span></div>
+        <div class="stat"><b>HTML 报告</b><span>企业微信 / MinIO 分发</span></div>
+      </div>
+    </section>
+
+    <section class="sec card">
+      <h2>项目简介</h2>
+      <ul>
+        <li>现网定时启动基础核查任务，执行核查脚本并生成结果压缩包。</li>
+        <li>通过 API 上传核查压缩包，Coze 工作流调用自定义插件完成解压、解析和结构化格式化。</li>
+        <li>工作流进入循环体，按模块/字段逐项处理核查项，结合 CSV 知识库规则和 LLM 输出「通过 / 异常 / 待定」等核查结论。</li>
+        <li>将多模块核查结果统一汇总为 HTML 可视化报告，推送到企业微信，同时上传 MinIO 归档。</li>
+      </ul>
+    </section>
+
+    <section class="sec card">
+      <h2>核心流程</h2>
+      <div class="flow">
+        <div class="step"><strong>01</strong>现网定时触发核查任务</div>
+        <div class="step"><strong>02</strong>执行脚本并生成压缩包</div>
+        <div class="step"><strong>03</strong>API 上传核查压缩包</div>
+        <div class="step"><strong>04</strong>Coze 插件解压格式化</div>
+        <div class="step"><strong>05</strong>循环体逐项处理模块</div>
+        <div class="step"><strong>06</strong>知识库规则匹配</div>
+        <div class="step"><strong>07</strong>LLM 分析并生成结论</div>
+        <div class="step"><strong>08</strong>HTML 报告推送与归档</div>
+      </div>
+    </section>
+
+    <section class="sec card">
+      <h2>技术组成</h2>
+      <div class="tags">
+        <span>Coze Workflow</span><span>Python</span><span>自定义插件/API 服务</span><span>CSV 知识库</span><span>LLM API</span><span>HTML 报告生成</span><span>企业微信 Webhook</span><span>MinIO</span>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>项目截图</h2>
+      <div class="shots">
+        <div class="shot"><h3>Coze 主流程</h3><img src="../assets/coze-inspection/主流程.png" alt="Coze 主流程截图"></div>
+        <div class="shot"><h3>循环体模块核查</h3><img src="../assets/coze-inspection/模块核查.png" alt="模块核查截图"></div>
+        <div class="shot"><h3>HTML 报告主页面</h3><img src="../assets/coze-inspection/html主页面.png" alt="HTML 报告主页面截图"></div>
+        <div class="shot"><h3>HTML 报告详情</h3><img src="../assets/coze-inspection/html具体信息.png" alt="HTML 报告详情截图"></div>
+        <div class="shot"><h3>企业微信推送效果</h3><img src="../assets/coze-inspection/企业微信推送.png" alt="企业微信推送截图"></div>
+      </div>
+    </section>
+
+    <section class="sec card">
+      <h2>简历表述</h2>
+      <p class="resume-line">设计并落地基于 Coze 工作流的现网基础核查系统，打通定时核查脚本、压缩包上传解析、知识库规则匹配、LLM 分析、HTML 报告生成、企业微信推送和 MinIO 归档流程，实现核查报告自动化生成与分发，降低人工整理成本并提升核查标准化程度。</p>
+    </section>
+
+    <div class="foot">说明：页面为脱敏项目介绍，不包含现网数据、真实环境变量和私有凭据。</div>
+  </main>
+</body>
+</html>
