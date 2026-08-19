@@ -302,7 +302,7 @@
     <!-- 数据条 -->
     <div class="stats">
       <div class="stat"><div class="num">9<span style="font-size:16px">年</span></div><div class="lbl">运维全链路经验</div></div>
-      <div class="stat"><div class="num">8<span style="font-size:16px">年</span></div><div class="lbl">云平台运维</div></div>
+      <div class="stat"><div class="num">9</div><div class="lbl">大模型平台上线</div></div>
       <div class="stat"><div class="num">40-50%</div><div class="lbl">累计云成本优化</div></div>
       <div class="stat"><div class="num">7</div><div class="lbl">自研 Agent Skills</div></div>
     </div>
@@ -339,7 +339,7 @@
     <div class="grid-2">
       <div class="adv">
         <h3><span class="ic">☁️</span> 云运维专家</h3>
-        <p>8 年云平台运维经验，精通 <b>AWS、Oracle Cloud (OCI)、阿里云、腾讯云</b>等主流云平台，具备云资源规划、<b>成本优化（累计降低 40%-50% 费用）</b>、容器编排（K8s/Docker）及 CI/CD 流水线建设能力。</p>
+        <p>9 年运维经验，<b>精通 AWS</b>，深度使用 <b>Oracle Cloud (OCI)、阿里云、腾讯云</b>等主流云平台，具备云资源规划、<b>成本优化（累计降低 40%-50% 费用）</b>、容器编排（K8s/Docker）及 CI/CD 流水线建设能力。</p>
       </div>
       <div class="adv">
         <h3><span class="ic">🤖</span> AI Agent & RAG 实战</h3>
@@ -397,13 +397,24 @@
       </div>
 
       <div class="block">
-        <div class="block-t">▸ Coze 基本核查工作流（AI 现网巡检报告自动化）</div>
+        <div class="block-t">▸ 现网核查工作流（Coze -> Dify · AI 现网巡检报告自动化）<span class="pill live">公司 AI 典型案例</span></div>
         <ul>
-          <li>设计并落地基于 <b>Coze 工作流 + 自定义插件/API 服务</b> 的现网基础核查流程，打通「定时触发核查 → 执行核查脚本 → API 上传压缩包 → Coze 解压格式化 → 循环核查 → 生成 HTML 报告 → 企业微信推送 / MinIO 归档」完整链路。</li>
+          <li>针对现网核查<b>耗时长、重复度高</b>的痛点，<b>自发</b>设计并落地基于 <b>Coze 工作流 + 自定义插件/API 服务</b> 的自动核查流程，打通「定时触发核查 → 执行核查脚本 → API 上传压缩包 → Coze 解压格式化 → 循环核查 → 生成 HTML 报告 → 企业微信推送 / MinIO 归档」完整链路。</li>
           <li>工作流通过自定义插件对核查压缩包进行解压、解析和结构化格式化，随后进入循环体，按模块/字段逐项处理核查数据，并结合 <b>CSV 知识库规则匹配 + LLM 分析判断</b> 输出「通过 / 异常 / 待定」等核查结论。</li>
-          <li>负责报告生成与分发能力建设，将多模块核查结果统一汇总为 HTML 可视化报告，并通过企业微信 Webhook 推送报告链接，同时上传至 MinIO 做留档，减少人工整理、截图和通知成本。</li>
+          <li>流程上线后实现<b>核查环节基本无人值守</b>：人工仅在结果异常或对文档有疑问时介入复核，<em>该环节人力投入降低约 80%-90%</em>；核查结果统一汇总为 HTML 可视化报告，经企业微信 Webhook 推送并归档 MinIO，基本消除人工整理、截图和通知成本。</li>
+          <li>项目被公司采纳为 <b>AI 应用典型案例</b>推广；因推广需要工作流复制，主导将流程由 Coze <b>迁移重构至 Dify</b>，沉淀为可复制、可移植的自动化核查方案。</li>
         </ul>
-        <div class="stack"><span>Coze Workflow</span><span>Python</span><span>自定义插件/API 服务</span><span>LLM API</span><span>RAG/CSV 知识库</span><span>MinIO</span><span>企业微信 Webhook</span></div>
+        <div class="stack"><span>Coze Workflow</span><span>Dify</span><span>Python</span><span>自定义插件/API 服务</span><span>LLM API</span><span>RAG/CSV 知识库</span><span>MinIO</span><span>企业微信 Webhook</span></div>
+      </div>
+
+      <div class="block">
+        <div class="block-t">▸ 企业微信智能体 & MCP 集成（智能表格自动化）<span class="pill part">新功能落地</span></div>
+        <ul>
+          <li>基于 <b>Dify Agent 通过 Webhook/API（MCP 方式）对接企业微信智能表格</b>，将核查等业务数据自动写入在线文档，并通过<b>邮件通知</b>相关人及时查看，打通「Agent -> 智能表格 -> 邮件提醒」的轻量化协同链路。</li>
+          <li>日常工作可通过自然语言指令驱动 Agent <b>直接修改在线文档</b>内容与格式，省去人工复制粘贴和格式整理等繁琐步骤。</li>
+          <li>属企业微信智能体新功能的<b>首批实践落地</b>，为后续更多企业微信场景的 Agent 化协作积累经验。</li>
+        </ul>
+        <div class="stack"><span>Dify</span><span>企业微信智能表格</span><span>MCP/Webhook</span><span>邮件通知</span><span>Prompt 工程</span></div>
       </div>
 
       <div class="block">
@@ -423,7 +434,7 @@
         <div class="block-t">▸ AI 运维案例知识库</div>
         <ul>
           <li>系统化维护 AI 运维案例知识库，沉淀现网典型故障与解决方案，为智能运维提供高质量数据支撑。</li>
-          <li>通过结构化整理，显著提升 AI 运维助手的问题识别准确率与响应效率，<em>年均可节省约 50% 运维人力成本</em>。</li>
+          <li>通过结构化整理，显著提升 AI 运维助手的问题识别准确率与响应效率，<em>大幅减少重复性人工排查与文档查阅</em>。</li>
         </ul>
       </div>
     </div>
@@ -449,7 +460,7 @@
       <div class="block">
         <div class="block-t">▸ AI Agent 架构调研与部署</div>
         <ul>
-          <li>负责公司 AI Agent 架构的调研与部署，成功上线多个国内外主流大模型平台：<b>国内</b> FastGPT、Dify、Bisheng、Coze、百度 AI；<b>国外</b> LangChain、WebUI、Ollama、Xinference。</li>
+          <li>主导公司 AI Agent 平台的选型与部署，<b>完成 9 个国内外主流大模型平台的调研上线</b>：<b>国内</b> FastGPT、Dify、Bisheng、Coze、百度 AI；<b>国外</b> LangChain、WebUI、Ollama、Xinference。</li>
           <li>通过集成部署、服务状态检查、日志查询等功能，实现大模型与业务系统的无缝对接，为公司智能化转型奠定基础。</li>
         </ul>
       </div>
@@ -517,11 +528,12 @@
 
     <a class="proj" href="projects/coze-inspection-workflow.html" target="_blank" rel="noopener" style="display:block">
       <div class="proj-head">
-        <div class="t">▸ Coze 基本核查工作流 <span class="tag">AI 现网巡检报告自动化</span></div>
-        <span class="badge-merged">项目简介 + 截图</span>
+        <div class="t">▸ 现网核查工作流（Coze -> Dify） <span class="tag">AI 现网巡检报告自动化</span></div>
+        <span class="badge-merged">公司 AI 典型案例 · 项目简介 + 截图</span>
       </div>
       <ul>
-        <li>基于 Coze 工作流编排现网基础核查链路，覆盖定时核查、脚本执行、压缩包上传、插件解压格式化、循环核查、知识库 + LLM 分析、HTML 报告生成、企业微信推送和 MinIO 归档。</li>
+        <li>基于 Coze 工作流编排现网基础核查链路，覆盖定时核查、脚本执行、压缩包上传、插件解压格式化、循环核查、知识库 + LLM 分析、HTML 报告生成、企业微信推送和 MinIO 归档；核查环节已实现无人值守，人力投入降低约 80%-90%。</li>
+        <li>自发立项解决核查耗时问题，被公司采纳为 AI 应用典型案例；因推广需工作流复制，已由 Coze 迁移重构至 Dify。</li>
         <li>点击查看脱敏项目详情页，包含工作流截图、HTML 报告截图和企业微信推送效果。</li>
       </ul>
       <span class="link">↗ 查看项目简介与截图</span>
@@ -586,7 +598,7 @@
       <div class="skill">
         <div class="cat">// AI AGENT & LLM</div>
         <div class="tags">
-          <span class="hi">Dify</span><span class="hi">Coze</span><span>Hermes</span><span>FastGPT</span><span>Bisheng</span><span>LangChain</span><span>Ollama</span>
+          <span class="hi">Dify</span><span class="hi">Coze</span><span>MCP</span><span>企业微信智能体</span><span>Hermes</span><span>FastGPT</span><span>Bisheng</span><span>LangChain</span><span>Ollama</span>
         </div>
       </div>
       <div class="skill">

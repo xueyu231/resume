@@ -15,7 +15,7 @@
 
 ## 个人优势
 
-- **云运维专家**：8 年云平台运维经验，精通 AWS、Oracle Cloud (OCI)、阿里云、腾讯云等主流云平台，具备云资源规划、成本优化（累计降低 40%-50% 费用）、容器编排（K8s/Docker）及 CI/CD 流水线建设能力。
+- **云运维专家**：9 年运维经验，精通 AWS，深度使用 Oracle Cloud (OCI)、阿里云、腾讯云等主流云平台，具备云资源规划、成本优化（累计降低 40%-50% 费用）、容器编排（K8s/Docker）及 CI/CD 流水线建设能力。
 - **AI Agent & RAG 实战**：深度使用 Dify、Coze、Hermes 等 AI Agent 平台，尤其擅长基于 Dify 和 Coze 构建高稳定性 RAG 知识库应用。熟悉 Transformer 架构与 Prompt 工程，成功部署 FastGPT、Dify、Bisheng、Coze、LangChain、Ollama 等国内外主流大模型平台。
 - **网关开发与系统自动化**：具备 HTTP 网关（Envoy/Nginx/Lua）全栈开发能力，主导 IPSec 隧道方案、网关配置自动生成等核心模块研发，独立完成国产化 OpenEuler 系统适配。
 - **问题攻坚能力突出**：从桌面运维一路转型至 AI 运维，每次转型均快速上手并成为团队核心。擅长在陌生领域快速定位根因、推动方案落地——Dify 开源社区 Issue（父子索引 UUID 不匹配 Bug）被官方采纳并合入 PR 即为佐证。
@@ -41,11 +41,18 @@
 - 集成配置模板引擎与校验逻辑，支持批量生成、版本回滚和配置差异对比。
 - 已部分上线，大幅降低网关配置变更的人工介入频次和出错概率。
 
-**▸ Coze 基本核查工作流（AI 现网巡检报告自动化）**
-- 设计并落地基于 **Coze 工作流 + 自定义插件/API 服务** 的现网基础核查流程，打通「定时触发核查 → 执行核查脚本 → API 上传压缩包 → Coze 解压格式化 → 循环核查 → 生成 HTML 报告 → 企业微信推送 / MinIO 归档」完整链路。
+**▸ 现网核查工作流（Coze -> Dify · AI 现网巡检报告自动化 · 公司 AI 典型案例）**
+- 针对现网核查**耗时长、重复度高**的痛点，**自发**设计并落地基于 **Coze 工作流 + 自定义插件/API 服务** 的自动核查流程，打通「定时触发核查 -> 执行核查脚本 -> API 上传压缩包 -> Coze 解压格式化 -> 循环核查 -> 生成 HTML 报告 -> 企业微信推送 / MinIO 归档」完整链路。
 - 工作流通过自定义插件对核查压缩包进行解压、解析和结构化格式化，随后进入循环体，按模块/字段逐项处理核查数据，并结合 **CSV 知识库规则匹配 + LLM 分析判断** 输出「通过 / 异常 / 待定」等核查结论。
-- 负责报告生成与分发能力建设，将多模块核查结果统一汇总为 HTML 可视化报告，并通过企业微信 Webhook 推送报告链接，同时上传至 MinIO 做留档，减少人工整理、截图和通知成本。
-- 技术栈：Coze Workflow、Python、自定义插件/API 服务、LLM API、RAG/CSV 知识库、MinIO、企业微信 Webhook。
+- 流程上线后实现**核查环节基本无人值守**：人工仅在结果异常或对文档有疑问时介入复核，该环节人力投入降低约 80%-90%；核查结果统一汇总为 HTML 可视化报告，经企业微信 Webhook 推送并归档 MinIO，基本消除人工整理、截图和通知成本。
+- 项目被公司采纳为 **AI 应用典型案例**推广；因推广需要工作流复制，主导将流程由 Coze **迁移重构至 Dify**，沉淀为可复制、可移植的自动化核查方案。
+- 技术栈：Coze Workflow、Dify、Python、自定义插件/API 服务、LLM API、RAG/CSV 知识库、MinIO、企业微信 Webhook。
+
+**▸ 企业微信智能体 & MCP 集成（智能表格自动化 · 新功能落地）**
+- 基于 Dify Agent 通过 Webhook/API（MCP 方式）对接企业微信智能表格，将核查等业务数据自动写入在线文档，并通过邮件通知相关人及时查看，打通「Agent -> 智能表格 -> 邮件提醒」的轻量化协同链路。
+- 日常工作可通过自然语言指令驱动 Agent 直接修改在线文档内容与格式，省去人工复制粘贴和格式整理等繁琐步骤。
+- 属企业微信智能体新功能的首批实践落地，为后续更多企业微信场景的 Agent 化协作积累经验。
+- 技术栈：Dify、企业微信智能表格、MCP/Webhook、邮件通知、Prompt 工程。
 
 **▸ Dify 工作流自动化工具链（Qoder Agent Skills）**
 - 自研 7 个 Qoder Agent Skills，构建覆盖 Dify 全生命周期的自动化工具链：
@@ -58,7 +65,7 @@
 
 **▸ AI 运维案例知识库**
 - 系统化维护 AI 运维案例知识库，沉淀现网典型故障与解决方案，为智能运维提供高质量数据支撑。
-- 通过结构化整理，显著提升 AI 运维助手的问题识别准确率与响应效率，年均可节省约 50% 运维人力成本。
+- 通过结构化整理，显著提升 AI 运维助手的问题识别准确率与响应效率，大幅减少重复性人工排查与文档查阅。
 
 ---
 
@@ -72,7 +79,7 @@
 - 推动 DevOps 实践，通过 Jenkins、GitLab CI/CD、KubeSphere 和 Rancher 实现从代码提交到生产环境部署的一键式操作，大幅降低运维部署成本和人为错误。
 
 **▸ AI Agent 架构调研与部署**
-- 负责公司 AI Agent 架构的调研与部署，成功上线多个国内外主流大模型平台：
+- 主导公司 AI Agent 平台的选型与部署，**完成 9 个国内外主流大模型平台的调研上线**：
   - 国内：FastGPT、Dify、Bisheng、Coze、百度AI开放平台
   - 国外：LangChain、WebUI、Ollama、Xinference
 - 通过集成部署、服务状态检查、日志查询等功能，实现大模型与业务系统的无缝对接，为公司智能化转型奠定基础。
@@ -109,8 +116,9 @@
 
 ## 个人项目 & 开源贡献
 
-**▸ Coze 基本核查工作流** — 项目简介 | AI 现网巡检报告自动化
-- 基于 Coze 工作流编排现网基础核查链路，覆盖定时核查、脚本执行、压缩包上传、插件解压格式化、循环核查、知识库 + LLM 分析、HTML 报告生成、企业微信推送和 MinIO 归档。
+**▸ 现网核查工作流（Coze -> Dify）** - 项目简介 | AI 现网巡检报告自动化 | 公司 AI 典型案例
+- 基于 Coze 工作流编排现网基础核查链路，覆盖定时核查、脚本执行、压缩包上传、插件解压格式化、循环核查、知识库 + LLM 分析、HTML 报告生成、企业微信推送和 MinIO 归档；核查环节已实现无人值守，人力投入降低约 80%-90%。
+- 自发立项解决核查耗时问题，被公司采纳为 AI 应用典型案例；因推广需工作流复制，已由 Coze 迁移重构至 Dify。
 - 在线项目页：`projects/coze-inspection-workflow.html`（脱敏项目简介与截图展示）。
 
 **▸ Dify 流程图转工作流（DSL）** — 个人项目 | 进行中
@@ -145,7 +153,7 @@
 | **容器 & 编排** | Kubernetes、Docker、KubeSphere、Rancher、Helm |
 | **CI/CD & DevOps** | Jenkins、GitLab CI/CD、Git、Ansible |
 | **网关 & 网络** | Envoy、Nginx、Lua、StrongSwan IPSec、OpenEuler |
-| **AI Agent & LLM** | Dify、Coze、Hermes、FastGPT、Bisheng、LangChain、Ollama |
+| **AI Agent & LLM** | Dify、Coze、MCP、企业微信智能体、Hermes、FastGPT、Bisheng、LangChain、Ollama |
 | **RAG & 向量库** | RAG 架构设计、父子索引、Weaviate、Milvus、知识库构建与优化 |
 | **监控 & 日志** | Prometheus、Grafana、CloudWatch、ELK Stack |
 | **存储** | MinIO、AWS S3、OCI Object Storage、块存储架构优化 |
